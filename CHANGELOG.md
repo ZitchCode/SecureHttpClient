@@ -1,5 +1,6 @@
 ## 2.5.1
 - Square.OkHttp3.Android 5.5.1
+- test : Serilog.Extensions.Logging 11.0.0
 
 ## 2.5.0
 - vs 18.12.0
