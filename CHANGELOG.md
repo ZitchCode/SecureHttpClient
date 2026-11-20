@@ -1,3 +1,6 @@
+## 2.5.1
+- Square.OkHttp3.Android 5.5.1
+
 ## 2.5.0
 - vs 18.12.0
 - dotnet sdk 11.0.100
