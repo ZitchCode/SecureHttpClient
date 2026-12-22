@@ -3,7 +3,10 @@
 - workload 11.0.101.2
 - ios 27.3.11109
 - Square.OkHttp3.Android 5.5.1
-- test : Serilog.Extensions.Logging 11.0.0
+- test : Serilog 4.4.2
+- test : Serilog.Extensions.Logging 11.0.1
+- test : Serilog.Sinks.Console 6.1.2
+- test : Serilog.Sinks.Debug 3.0.1
 
 ## 2.5.0
 - vs 18.12.0
