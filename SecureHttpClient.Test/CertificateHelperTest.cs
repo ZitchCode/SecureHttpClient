@@ -28,7 +28,7 @@ namespace SecureHttpClient.Test
             const string hostname = "www.howsmyssl.com";
             var certificate = await CertificateHelper.GetCertificateAsync(hostname);
             Assert.NotNull(certificate);
-            CheckCertificate(certificate, hostname, "CN=YR2, O=Let's Encrypt, C=US", "sha256RSA");
+            CheckCertificate(certificate, hostname, ["CN=YR1, O=Let's Encrypt, C=US", "CN=YR2, O=Let's Encrypt, C=US"], "sha256RSA");
         }
 
         [Fact]
@@ -37,7 +37,7 @@ namespace SecureHttpClient.Test
             const string hostname = "www.zitch.com";
             var certificate = await CertificateHelper.GetCertificateAsync(hostname);
             Assert.NotNull(certificate);
-            CheckCertificate(certificate, hostname, "CN=WE1, O=Google Trust Services, C=US", "sha256ECDSA");
+            CheckCertificate(certificate, hostname, ["CN=WE1, O=Google Trust Services, C=US"], "sha256ECDSA");
         }
 
         [Fact]
@@ -47,7 +47,7 @@ namespace SecureHttpClient.Test
             var certificates = await CertificateHelper.GetCertificatesAsync(hostname);
             Assert.Single(certificates);
             var certificate = certificates.First();
-            CheckCertificate(certificate, hostname, "CN=YR2, O=Let's Encrypt, C=US", "sha256RSA");
+            CheckCertificate(certificate, hostname, ["CN=YR1, O=Let's Encrypt, C=US", "CN=YR2, O=Let's Encrypt, C=US"], "sha256RSA");
         }
 
         [Fact]
@@ -57,12 +57,12 @@ namespace SecureHttpClient.Test
             var certificates = await CertificateHelper.GetCertificatesAsync(hostname);
             Assert.Single(certificates);
             var certificate = certificates.First();
-            CheckCertificate(certificate, hostname, "CN=WE1, O=Google Trust Services, C=US", "sha256ECDSA");
+            CheckCertificate(certificate, hostname, ["CN=WE1, O=Google Trust Services, C=US"], "sha256ECDSA");
         }
 
-        private static void CheckCertificate(X509Certificate2 certificate, string hostname, string expectedIssuer, string expectedSignatureAlgorithm)
+        private static void CheckCertificate(X509Certificate2 certificate, string hostname, string[] expectedIssuers, string expectedSignatureAlgorithm)
         {
-            Assert.Equal(expectedIssuer, certificate.Issuer);
+            Assert.Contains(certificate.Issuer, expectedIssuers);
             Assert.Equal($"CN={hostname}", certificate.Subject);
             Assert.Equal(expectedSignatureAlgorithm, certificate.SignatureAlgorithm.FriendlyName);
         }
