@@ -21,7 +21,7 @@ SecureHttpClient is a dotnet cross-platform HttpClientHandler library, with addi
 
 The most recent version is available (and is tested) on the following platforms:
 - Android 8-17.2 (API 26-37.2)
-- iOS 27.2
+- iOS 27.3
 - .net 11.0
 
 Older versions support older frameworks (but they are not maintained anymore):

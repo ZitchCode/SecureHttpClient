@@ -6,7 +6,7 @@
     <SecureHttpClientVersion>2.5.0</SecureHttpClientVersion>
     <NetTfm>net11.0</NetTfm>
     <AndroidTfm>net11.0-android37.2</AndroidTfm>
-    <IosTfm>net11.0-ios27.2</IosTfm>
+    <IosTfm>net11.0-ios27.3</IosTfm>
     <WindowsTfm>net11.0-windows10.0.19041.0</WindowsTfm>
   </PropertyGroup>
 </Project>

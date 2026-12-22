@@ -1,4 +1,7 @@
 ## 2.5.1
+- dotnet sdk 11.0.101
+- workload 11.0.101.2
+- ios 27.3.11109
 - Square.OkHttp3.Android 5.5.1
 - test : Serilog.Extensions.Logging 11.0.0
 
