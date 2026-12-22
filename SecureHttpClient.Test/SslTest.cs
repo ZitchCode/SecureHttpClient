@@ -291,28 +291,30 @@ namespace SecureHttpClient.Test
         {
             var expectedTlsVersion = (DeviceInfo.Platform == DevicePlatform.Android && DeviceInfo.Version.Major < 10) ? "TLS 1.2" : "TLS 1.3";
             const string expectedRatingProbablyOkay = "Probably Okay";
-            const string expectedRatingImprovable = "Improvable";
+            const string expectedRatingBad = "Bad";
 
             const string page = "https://www.howsmyssl.com/a/check";
             var result = await GetAsync(page).ReceiveString();
 
             var json = JsonDocument.Parse(result);
-            var actualTlsVersion = json.RootElement.GetProperty("tls_version").GetString();
-            var actualRating = json.RootElement.GetProperty("rating").GetString();
+            var root = json.RootElement;
+            var actualTlsVersion = root.GetProperty("tls_version").GetString();
+            var actualRating = root.GetProperty("rating").GetString();
+            var supportsPostQuantumKeyAgreement = root.GetProperty("post_quantum_key_agreement").GetBoolean();
 
             Assert.Equal(expectedTlsVersion, actualTlsVersion);
 
-            // HACK: howsmyssl.com now returns "Improvable" instead of "Probably Okay" when the client does not support post-quantum key agreement.
-            // This is the case on Android and Windows for now.
-            // TODO: remove the else branch once post-quantum key agreement is supported on all platforms and only keep the iOS branch.
-            if (DeviceInfo.Platform == DevicePlatform.iOS)
-            {
-                Assert.Equal(expectedRatingProbablyOkay, actualRating);
-            }
-            else
-            {
-                Assert.True(actualRating == expectedRatingProbablyOkay || actualRating == expectedRatingImprovable);
-            }
+            // No other security issue should trigger a downgrade, so the rating only depends on post-quantum key agreement support.
+            Assert.Empty(root.GetProperty("insecure_cipher_suites").EnumerateObject());
+            Assert.False(root.GetProperty("tls_compression_supported").GetBoolean());
+            Assert.False(root.GetProperty("unknown_cipher_suite_supported").GetBoolean());
+            Assert.False(root.GetProperty("beast_vuln").GetBoolean());
+
+            // HACK: since December 14, 2026, howsmyssl.com rates clients without post-quantum key agreement as "Bad"
+            // instead of "Improvable". This is the case on Android and Windows for now.
+            // TODO: remove the ternary once post-quantum key agreement is supported on all platforms.
+            var expectedRating = supportsPostQuantumKeyAgreement ? expectedRatingProbablyOkay : expectedRatingBad;
+            Assert.Equal(expectedRating, actualRating);
         }
     }
 }

@@ -4,6 +4,7 @@
 - ios 27.3.11109
 - Microsoft.Extensions.* 11.0.1
 - Square.OkHttp3.Android 5.5.1
+- test : SslTest_HowsMySsl expects the "Bad" rating for clients without post-quantum key agreement (howsmyssl.com policy change on 2026-12-14)
 - test : Microsoft.Maui.* 11.0.20
 - test : Serilog 4.4.2
 - test : Serilog.Extensions.Logging 11.0.1
