@@ -3,7 +3,7 @@
     <LangVersion>15.0</LangVersion>
     <Nullable>enable</Nullable>
     <Features>runtime-async=on</Features>
-    <SecureHttpClientVersion>2.5.0</SecureHttpClientVersion>
+    <SecureHttpClientVersion>2.5.1</SecureHttpClientVersion>
     <NetTfm>net11.0</NetTfm>
     <AndroidTfm>net11.0-android37.2</AndroidTfm>
     <IosTfm>net11.0-ios27.3</IosTfm>
